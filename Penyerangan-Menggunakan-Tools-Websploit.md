@@ -22,6 +22,7 @@ Keenam, (opsional) ketik `use web/pma` modul untuk mendeteksi adanya PHPMyAdmin 
 
 Terakhir, ketik `run` untuk melakukan penyerangan.
 
+
 ### Melihat Hasil Penyerangan melalui log IDS Suricata
 
 Setelah itu hasil penyerangan bisa di lihat menggunakan Putty dengan cara:
