@@ -18,7 +18,7 @@ Berikut langkah-langkah instalasinya:
 
 4. Untuk mengecek suricata sudah terinstal/sudah aktif masukan perintah berikut:
 
-  `sudo systemctl status suricata`
+   `sudo systemctl status suricata`
 
 5. Sekarang kita perlu membuat file dokumen teks kosong untuk bernama local.rules di dalam folder aturan suricata
   
@@ -34,17 +34,16 @@ Berikut langkah-langkah instalasinya:
 
 8. Sekarang buka file local.rules untuk menambahkan aturan penyaringan jaringan.
 
-  `nano /etc/suricata/rules/local.rules`
+   `nano /etc/suricata/rules/local.rules`
 
 9. Kemudian masukan script  dibawah ini kemudian simpan
 
-  `alert icmp any any -> 192.168.1.111 any (msg: “ICMP detected”; sid:10000001;)`
+   `alert icmp any any -> 192.168.1.111 any (msg: “ICMP detected”; sid:10000001;)`
 
+10. Sekarang jalankan perintah berikut untuk membuat GRO (Generic receive offload) dinonaktifkan pada interface tertentu dengan bantuan Ethtool.
 
-10.Sekarang jalankan perintah berikut untuk membuat GRO (Generic receive offload) dinonaktifkan pada interface tertentu dengan bantuan Ethtool.
+    `ethtool -K ens3 gro off`
 
-   `ethtool -K ens3 gro off`
+11. Masukan preintah dibawah ini untuk menghidupkan NIDS mode di suricata
 
-11.Masukan preintah dibawah ini untuk menghidupkan NIDS mode di suricata
-
-   `suricata -c /etc/suricata/suricata.yaml -i ens3`
+    `suricata -c /etc/suricata/suricata.yaml -i ens3`
